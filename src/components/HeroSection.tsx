@@ -30,34 +30,26 @@ import {
 import {} from "react-icons/si";
 
 const technologies = [
-  { icon: SiReact, name: "React", color: "text-vibrant-cyan" },
-  { icon: SiTypescript, name: "TypeScript", color: "text-vibrant-purple" },
-  { icon: SiNodedotjs, name: "Node.js", color: "text-vibrant-cyan" },
-  { icon: SiKotlin, name: "Kotlin", color: "text-vibrant-orange" },
-  { icon: SiTailwindcss, name: "Tailwind", color: "text-vibrant-cyan" },
-  { icon: SiJavascript, name: "JavaScript", color: "text-vibrant-yellow" },
-  { icon: SiHtml5, name: "HTML5", color: "text-vibrant-orange" },
-  { icon: SiCss3, name: "CSS3", color: "text-vibrant-blue" },
-  { icon: SiMongodb, name: "MongoDB", color: "text-vibrant-green" },
-  { icon: SiExpress, name: "Express", color: "text-vibrant-gray" },
-  { icon: SiPostgresql, name: "PostgreSQL", color: "text-vibrant-blue" },
-  { icon: SiGit, name: "Git", color: "text-vibrant-red" },
-  { icon: SiGithub, name: "GitHub", color: "text-vibrant-black" },
-  { icon: SiVercel, name: "Vercel", color: "text-vibrant-black" },
-  {
-    icon: SiJetpackcompose,
-    name: "Jetpack Compose",
-    color: "text-vibrant-green",
-  },
-  {
-    icon: SiAndroidstudio,
-    name: "Android Studio",
-    color: "text-vibrant-green",
-  },
-  { icon: SiAndroid, name: "Android", color: "text-vibrant-green" },
-  { icon: SiTsnode, name: "TS Node", color: "text-vibrant-green" },
-  { icon: SiNextdotjs, name: "Next.js", color: "text-vibrant-black" },
-  { icon: SiFramer, name: "Framer Motion", color: "text-vibrant-purple" },
+  { icon: SiReact, name: "React", color: "#61DAFB" },
+  { icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
+  { icon: SiNodedotjs, name: "Node.js", color: "#5FA04E" },
+  { icon: SiKotlin, name: "Kotlin", color: "#7F52FF" },
+  { icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+  { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
+  { icon: SiHtml5, name: "HTML5", color: "#E34F26" },
+  { icon: SiCss3, name: "CSS3", color: "#1572B6" },
+  { icon: SiMongodb, name: "MongoDB", color: "#47A248" },
+  { icon: SiExpress, name: "Express", color: "#FFFFFF" },
+  { icon: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+  { icon: SiGit, name: "Git", color: "#F05032" },
+  { icon: SiGithub, name: "GitHub", color: "#FFFFFF" },
+  { icon: SiVercel, name: "Vercel", color: "#FFFFFF" },
+  { icon: SiJetpackcompose, name: "Jetpack Compose", color: "#4285F4" },
+  { icon: SiAndroidstudio, name: "Android Studio", color: "#3DDC84" },
+  { icon: SiAndroid, name: "Android", color: "#3DDC84" },
+  { icon: SiTsnode, name: "TS Node", color: "#3178C6" },
+  { icon: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
+  { icon: SiFramer, name: "Framer Motion", color: "#0055FF" },
 ];
 
 const containerVariants = {
@@ -259,7 +251,7 @@ const HeroSection = () => {
         <div className="flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 backdrop-blur-md border border-white/10">
           <Phone className="h-4 w-4 text-[#f7971e]" />
           <span className="text-white">
-            <a href="tel:+34600000000">+34 314479919</a>
+            <a href="tel:+34314479919">+34 314479919</a>
           </span>
         </div>
 
@@ -296,10 +288,11 @@ const HeroSection = () => {
           >
             <div className="flex items-center gap-1 w-14">
               <div
-                className={`rounded-xl bg-card/80 p-2 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:shadow-xl ${tech.color} flex items-center justify-center w-14 h-14 md:h-14`}
-              >
-                <tech.icon className="h-14 w-14 md:h-14 md:w-14" />
-              </div>
+  className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-[#0f1011] shadow-lg transition-all duration-300 group-hover:border-white/30 group-hover:shadow-xl"
+  style={{ color: tech.color }}
+>
+  <tech.icon className="h-8 w-8" />
+</div>
               <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xl font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10 text-center">
                 {tech.name}
               </span>
