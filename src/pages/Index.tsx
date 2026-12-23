@@ -6,14 +6,14 @@ import previewdc from "../medias/previw data calc.png";
 import previewcalc from "../medias/previw calc.png";
 import previewcalorias from "../medias/previw calorias.png";
 import previewcalculadoraIMC from "../medias/previw calculadora IMC.png";
-import unidos from "../medias/unidos.png";
+import unidos from "../medias/sms_compacto_play_512.png";
 import playmusic from "../medias/preview playmusic.png";
 
 import parquegrande from "../medias/preview parquegrande.png";
 import parquedelagua from "../medias/preview parquedelagua.png";
 import belen from "../medias/preview belenzaragoza2026.png";
 import andamios from "../medias/preview andamios.png";
-import avatarwall from "../medias/preview avatarwall.png";
+import avatarwall from "../medias/avatarwall_play_512.png";
 /* ── Inject Google Fonts once ── */
 if (typeof document !== "undefined" && !document.getElementById("pf-fonts")) {
   const l = document.createElement("link");
@@ -85,9 +85,11 @@ const cardBase: React.CSSProperties = {
 
 const CardFooter = ({
   vercelUrl,
+  apkUrl,
   githubUrl,
 }: {
   vercelUrl?: string;
+  apkUrl?: string;
   githubUrl: string;
 }) => (
   <div
@@ -120,6 +122,15 @@ const CardFooter = ({
       >
         <IconExternal /> Demo
       </a>
+      )}
+      {apkUrl && (
+        <a
+          href={apkUrl}
+          className="pf-lnk"
+          style={{ display: "flex", alignItems: "center", gap: ".28rem", fontSize: ".69rem", fontWeight: 500, textDecoration: "none", color: "#6b7280", transition: "color .15s", fontFamily: "'Inter',sans-serif" }}
+        >
+          ↓ Download APK
+        </a>
       )}
       <a
         href={githubUrl}
@@ -204,10 +215,12 @@ const CardImg = ({
   src,
   alt,
   height,
+  iconBg,
 }: {
   src: string;
   alt: string;
   height: number;
+  iconBg?: string;
 }) => (
   <div
     style={{
@@ -218,20 +231,34 @@ const CardImg = ({
       flexShrink: 0,
       zIndex: 1,
       borderBottom: "1px solid #2a2d31",
+      background: iconBg,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
     }}
   >
     <img
       src={src}
       alt={alt}
-      className="pf-card-img"
-      style={{
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        display: "block",
-        filter: "brightness(.72) saturate(.75)",
-        transition: "transform .55s cubic-bezier(.25,.46,.45,.94), filter .3s",
-      }}
+      className={iconBg ? "pf-card-icon" : "pf-card-img"}
+      style={
+        iconBg
+          ? {
+              height: "72%",
+              aspectRatio: "1",
+              borderRadius: "22%",
+              boxShadow: "0 10px 30px rgba(0,0,0,.35)",
+              transition: "transform .4s",
+            }
+          : {
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+              filter: "brightness(.72) saturate(.75)",
+              transition: "transform .55s cubic-bezier(.25,.46,.45,.94), filter .3s",
+            }
+      }
     />
     <div
       className="pf-card-line"
@@ -267,9 +294,11 @@ type Project = {
   title: string;
   desc: string;
   img: string;
+  iconBg?: string;
   tags: string[];
   github: string;
   demo?: string;
+  apk?: string;
   span?: 1 | 2 | 3;
   height?: number;
 };
@@ -289,12 +318,15 @@ const projects: Project[] = [
     desc: "Interactive, printable crossword about Zaragoza’s nativity scene, with a secret word to uncover.",
     demo: "https://belenzaragoza2026.lastribusdelparque.es/", github: GH + "Belen2026" },
 
-  { title: "VDMM Services", img: vdmm, span: 2, height: 256, tags: ["React", "TypeScript", "Tailwind", "API"],
+  { title: "VDMM Services", img: vdmm, height: 256, tags: ["React", "TypeScript", "Tailwind", "API"],
     desc: "Responsive business website presenting tech services and expertise, guiding users toward contact — production-grade, client-facing platform.",
     demo: "https://vdmm-services.vercel.app/", github: GH + "vsolutions-frontend" },
-  { title: "SMS Adapt", img: unidos, height: 256, tags: ["Kotlin", "Jetpack Compose", "Material 3"],
-    desc: "Native Android SMS app with its own smart text compression engine that shortens messages and saves SMS segments, built for places with limited or no internet.",
-    demo: "https://smscard.vercel.app/", github: GH + "sms_shorter" },
+  { title: "SMS Adapt", img: unidos, iconBg: "linear-gradient(135deg,#4F46E5,#14B8A6)", height: 256, tags: ["Kotlin", "Jetpack Compose", "Material 3"],
+    desc: "An SMS app for when there’s little or no internet. It rewrites your messages in shorthand before sending them, so you can say more in fewer SMS and pay less. You choose how much to shorten.",
+    apk: "https://drive.google.com/uc?export=download&id=1mqblcnIS7t3mHPLx9QjB8hnVPMHBdVeh", github: GH + "sms_shorter" },
+  { title: "AvatarWall", img: avatarwall, iconBg: "#161228", height: 256, tags: ["Kotlin", "Material 3"],
+    desc: "A small social network that lives on your wallpaper. Design your own avatar, join a room with friends and see the whole room, you and everyone in it, right on your home screen.",
+    apk: "https://drive.google.com/uc?export=download&id=1_TZoQb2kjKGEmWA3e2JMGuRGoCwzMTFg", github: GH + "avataswall" },
 
   { title: "Clima Mundial", img: preview, tags: ["React", "API"],
     desc: "Real-time weather — temperature, humidity, wind and forecasts for any location worldwide.",
@@ -309,16 +341,12 @@ const projects: Project[] = [
   { title: "Scientific Calculator", img: previewcalc, height: 256, tags: ["React", "TypeScript"],
     desc: "Accurate mathematical operations with smooth, intuitive UX designed for precision.",
     demo: "https://supcalculator.vercel.app/", github: GH + "calculator" },
-  { title: "Music Player", img: playmusic, span: 2, height: 256, tags: ["React", "TypeScript", "Audio"],
+  { title: "Music Player", img: playmusic, height: 256, tags: ["React", "TypeScript", "Audio"],
     desc: "Modern browser music player — search, playback, playlist management. Sleek interface with smooth performance.",
     demo: "https://playamusic.vercel.app/", github: GH + "playmusic" },
-
-  { title: "Scaffold & Hoist Reports", img: andamios, span: 2, height: 256, tags: ["React"],
+  { title: "Scaffold & Hoist Reports", img: andamios, height: 256, tags: ["React"],
     desc: "Reporting tool for electric scaffolds and construction hoists.",
     demo: "https://andamios-y-montacargas.vercel.app/", github: GH + "andamios-y-montacargas" },
-  { title: "AvatarWall", img: avatarwall, height: 256, tags: ["Kotlin", "Material 3"],
-    desc: "Android app to design your own avatar and share it with others in a live room.",
-    github: GH + "avataswall" },
 
   { title: "Elapsed Time Calculator", img: previewdc, span: 3, tags: ["React", "TypeScript"],
     desc: "Calculate time between two dates — years, months, days — instantly and accurately. A clean utility built for everyday use.",
@@ -352,7 +380,7 @@ const ProjectCard = ({ p, n }: { p: Project; n: number }) => {
           />
         </div>
       ) : (
-        <CardImg src={p.img} alt={p.title} height={p.height ?? 196} />
+        <CardImg src={p.img} alt={p.title} height={p.height ?? 196} iconBg={p.iconBg} />
       )}
       <div style={{ padding: "1.35rem", display: "flex", flexDirection: "column", flex: 1, position: "relative", zIndex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: ".85rem" }}>
@@ -372,7 +400,7 @@ const ProjectCard = ({ p, n }: { p: Project; n: number }) => {
         <p style={{ fontSize: ".79rem", color: "#6b7280", lineHeight: 1.68, flex: 1, fontFamily: "'Inter',sans-serif", marginBottom: "1rem" }}>
           {p.desc}
         </p>
-        <CardFooter vercelUrl={p.demo} githubUrl={p.github} />
+        <CardFooter vercelUrl={p.demo} apkUrl={p.apk} githubUrl={p.github} />
       </div>
     </div>
   );
@@ -419,6 +447,7 @@ const Index = () => {
         .pf-card:hover { border-color:rgba(124,110,240,.5) !important; box-shadow:0 0 0 1px rgba(124,110,240,.12),0 8px 32px rgba(0,0,0,.5) !important; transform:translateY(-4px) !important; }
         .pf-card:hover .pf-card-glow { opacity:1 !important; }
         .pf-card:hover .pf-card-img { transform:scale(1.05) !important; filter:brightness(.85) saturate(.9) !important; }
+        .pf-card:hover .pf-card-icon { transform:scale(1.06); }
         .pf-card:hover .pf-card-line { transform:scaleX(1) !important; }
         .pf-card:hover .pf-card-title { color:#a598f7 !important; }
         .pf-card:hover .pf-arr { color:#7c6ef0 !important; transform:translate(3px,-3px) !important; }
@@ -552,12 +581,7 @@ html { scroll-behavior:smooth; }
             </div>
           </div>
 
-          {/* ── GRID ──
-              Row 1: VDMM (w2) + SMS (w1)             = 3 ✓
-              Row 2: Clima + Calorie + BMI (1+1+1)     = 3 ✓
-              Row 3: Calculator (w1) + Music (w2)      = 3 ✓
-              Row 4: Elapsed Time (w3, horizontal)      = 3 ✓
-          */}
+          {/* ── GRID ── filas de 3; la última tarjeta ocupa las 3 columnas */}
           <div className="pf-grid pf-r">
   {projects.map((p, i) => (
     <ProjectCard key={p.title} p={p} n={i + 1} />
